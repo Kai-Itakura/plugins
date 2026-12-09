@@ -1,5 +1,7 @@
 # pstack
 
+> **非公式フォーク：** これは [cursor/plugins](https://github.com/cursor/plugins) の pstack に日本語向けスキル（`/unslop-ja`、`/bro-ja`、`/technical-writing-ja`）を足した個人用フォークです。Cursor や原作者の公式版ではありません。
+
 i'm [poteto](https://x.com/poteto). i'm not a president or ceo, but i've worked with millions of lines of code at Meta, Netflix, and Cursor. i'm also on the react core team where i help build and maintain react compiler.
 
 there's a growing sense that ai writes too much slop code. i agree. i don't want to ship like a team of twenty slop artists. throughput without quality is not a goal i aspire to. if you want to go fast, go deep first. 
