@@ -1,7 +1,7 @@
 ---
 name: unslop-ja
 description: 日本語・英語の文章からAIっぽい言い回しを取り除き、人間が一度で読める文章に直す。/unslop-ja や「AI臭さを消して」「読みやすく整えて」と頼まれたときに使う。
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Unslop JA

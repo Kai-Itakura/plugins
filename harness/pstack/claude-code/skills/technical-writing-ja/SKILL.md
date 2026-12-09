@@ -1,7 +1,7 @@
 ---
 name: technical-writing-ja
 description: 日本語の技術文書の書き方の基準。Diátaxis の文書構成、一文一義、表記の統一をまとめている。/technical-writing-ja のとき、または日本語のドキュメント、README、設計書、PR説明、コミットメッセージを書く・レビューするときに使う。
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # 日本語の技術文書

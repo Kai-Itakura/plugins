@@ -1,7 +1,7 @@
 ---
 name: bro-ja
 description: 直前の返答を、専門用語を使わない平易な日本語で言い直す。/bro-ja や「もっと簡単に言って」「日本語で噛み砕いて」と頼まれたときに使う。
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 直前の自分の返答を、平易な日本語で言い直す。人が人に口頭で説明するつもりで、短く、筋道立てて話す。
