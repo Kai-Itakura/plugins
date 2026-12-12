@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pstack-ja",
+  "version": "0.1.0",
+  "description": "pstack の文章系スキルの日本語版。AI っぽさを取り除く unslop-ja、平易な日本語で言い直す bro-ja、日本語の技術文書の基準 technical-writing-ja。",
+  "author": {
+    "name": "Kai-Itakura"
+  },
+  "homepage": "https://github.com/Kai-Itakura/plugins/tree/main/pstack-ja",
+  "repository": "https://github.com/Kai-Itakura/plugins",
+  "license": "MIT",
+  "keywords": [
+    "pstack",
+    "japanese",
+    "unslop",
+    "technical-writing",
+    "writing"
+  ]
+}

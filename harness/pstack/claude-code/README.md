@@ -1,6 +1,6 @@
 # pstack
 
-> **非公式フォーク：** これは [cursor/plugins](https://github.com/cursor/plugins) の pstack に日本語向けスキル（`/unslop-ja`、`/bro-ja`、`/technical-writing-ja`）を足した個人用フォークです。Cursor や原作者の公式版ではありません。
+> **非公式フォーク：** これは [cursor/plugins](https://github.com/cursor/plugins) の個人用フォークです。日本語向けスキル（`unslop-ja`、`bro-ja`、`technical-writing-ja`）は別プラグイン [`pstack-ja`](https://github.com/Kai-Itakura/plugins/tree/main/pstack-ja) に入っています。Cursor や原作者の公式版ではありません。
 
 i'm [poteto](https://x.com/poteto). i'm not a president or ceo, but i've worked with millions of lines of code at Meta, Netflix, and Cursor. i'm also on the react core team where i help build and maintain react compiler.
 
@@ -161,9 +161,6 @@ to keep [`/poteto-mode`](./skills/poteto-mode/SKILL.md) on across turns, pick it
 | [`/unslop`](./skills/unslop/SKILL.md) | you're cleaning up writing. removes AI tells. |
 | [`/bro`](./skills/bro/SKILL.md) | you want the last message restated in plain human language, no jargon. |
 | [`/technical-writing`](./skills/technical-writing/SKILL.md) | layered doc standard (Diátaxis + Google developer style + STE + Global English) for docs, RFCs, readmes, PR descriptions, commit messages. |
-| [`/unslop-ja`](./skills/unslop-ja/SKILL.md) | `/unslop` for japanese and english prose. adds japanese rules for set phrases, katakana words, wordy endings, sentence length, and notation. |
-| [`/bro-ja`](./skills/bro-ja/SKILL.md) | you want the last message restated in plain japanese, no jargon. |
-| [`/technical-writing-ja`](./skills/technical-writing-ja/SKILL.md) | `/technical-writing` for japanese docs: diátaxis, one idea per sentence, unambiguous modifiers, and consistent notation. |
 
 </details>
 

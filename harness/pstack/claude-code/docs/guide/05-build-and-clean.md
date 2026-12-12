@@ -64,8 +64,6 @@ For prose, `/unslop` takes a target and any extra rules you have:
 /unslop the readme changes, no emdashes
 ```
 
-For japanese prose, use [`/unslop-ja`](../../skills/unslop-ja/SKILL.md) instead. To restate a reply in plain japanese, use [`/bro-ja`](../../skills/bro-ja/SKILL.md). For japanese docs, use [`/technical-writing-ja`](../../skills/technical-writing-ja/SKILL.md).
-
 You'll develop your own shorthand. The skill reads intent fine from terse prompts like `unslop that, tighten it`.
 
 ## Strip the comments with `/no-comments`
