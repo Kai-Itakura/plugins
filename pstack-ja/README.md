@@ -18,6 +18,16 @@ claude plugin marketplace add Kai-Itakura/plugins
 claude plugin install pstack-ja@kai-plugins
 ```
 
+Pi では次のコマンドで入れる。
+
+```sh
+pi install git:github.com/Kai-Itakura/plugins
+```
+
+リポジトリ全体を取ってくるが、読み込むのは pstack-ja の3つのスキルだけ。
+リポジトリ直下の `package.json` の `pi.skills` で `./pstack-ja/skills` を指定している。
+Pi では `/skill:unslop-ja` のように呼ぶ。
+
 pstack 本体は本家から入れる。プラグイン名が別なので、両方入れても衝突しない。
 
 ```sh
