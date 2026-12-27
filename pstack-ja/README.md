@@ -18,7 +18,7 @@ claude plugin marketplace add Kai-Itakura/plugins
 claude plugin install pstack-ja@kai-plugins
 ```
 
-Pi では次のコマンドで入れる。
+Pi では次のコマンドで入れる。Pi が内部で `npm install` を実行するので、`npm` が要る。
 
 ```sh
 pi install git:github.com/Kai-Itakura/plugins
