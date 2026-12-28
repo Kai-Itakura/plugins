@@ -1,6 +1,6 @@
 {
   "name": "pstack-ja",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "pstack の文章系スキルの日本語版。AI っぽさを取り除く unslop-ja、平易な日本語で言い直す bro-ja、日本語の技術文書の基準 technical-writing-ja。",
   "license": "MIT",
