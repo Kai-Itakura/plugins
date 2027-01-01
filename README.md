@@ -11,7 +11,7 @@ Cursor や原作者の公式リポジトリではない。
 | [`cursor-team-kit`](cursor-team-kit/) | Eric Zakariasson 氏のスキル集。pstack が `deslop`、`control-cli`、`control-ui` を使う | 本家のコピー。編集しない |
 | [`pstack-ja`](pstack-ja/) | pstack の文章系スキルの日本語版 | このフォークで書いたもの |
 
-`harness/pstack/` は Claude Code 用の pstack で、`pstack/` から生成する。直接は編集しない。
+`harness/pstack/` は、本家が `pstack/` から生成した Claude Code 用の pstack。これも本家のコピーなので編集しない。
 
 ## 入れ方
 
@@ -39,7 +39,6 @@ pi install git:github.com/Kai-Itakura/plugins
 
 ```sh
 scripts/sync-upstream.sh
-node scripts/generate-pstack-harness-trees.mjs
 ```
 
 - コピーするパスは `scripts/sync-upstream.sh` の `PATHS` に書いてある。取り込んだ本家のコミットは `UPSTREAM` に残る。

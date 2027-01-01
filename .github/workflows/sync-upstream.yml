@@ -43,28 +43,22 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      # A failed check still opens the pull request, which then shows what needs fixing.
-      - name: Regenerate and check
+      - name: Save the patch
         if: steps.diff.outputs.changed
         run: |
-          check() {
-            local name=$1
-            shift
-            echo "::group::$name"
-            local mark=✅
-            "$@" || mark=❌
-            echo "- $mark $name" >&3
-            echo "::endgroup::"
-          }
-          exec 3> "$RUNNER_TEMP/sync/checks"
-          check "Claude Code 用の pstack の生成" node scripts/generate-pstack-harness-trees.mjs
-          # Record the patch before running anything else, so it holds only the copy and the generated files.
           git add -A
           git diff --cached --binary > "$RUNNER_TEMP/sync/patch"
-          check "依存パッケージの導入" npm install --no-save --no-package-lock ajv ajv-formats fast-check@4.5.3
-          check "プラグイン定義の検証" node scripts/validate-plugins.mjs
-          check "pstack の文書の検証" node scripts/check-pstack-docs.mjs
-          check "pstack のスクリプトのテスト" node --disable-warning=ExperimentalWarning --test pstack/skills/*/scripts/test/*.test.ts
+
+      # A failed check still opens the pull request, which then shows what needs fixing.
+      - name: Validate plugin definitions
+        if: steps.diff.outputs.changed
+        run: |
+          npm install --no-save --no-package-lock ajv ajv-formats
+          if node scripts/validate-plugins.mjs; then
+            echo "✅ プラグイン定義の検証に通った。" > "$RUNNER_TEMP/sync/result"
+          else
+            echo "❌ プラグイン定義の検証に失敗した。詳細は実行ログにある。" > "$RUNNER_TEMP/sync/result"
+          fi
 
       - uses: actions/upload-artifact@v4
         if: steps.diff.outputs.changed
@@ -117,7 +111,7 @@ jobs:
             echo
             echo "## 検証"
             echo
-            cat "$dir/checks"
+            cat "$dir/result"
             echo
             echo "スキルはエージェントへの指示なので、差分を読んでからマージする。"
           } > "$RUNNER_TEMP/body.md"

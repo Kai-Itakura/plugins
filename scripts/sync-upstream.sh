@@ -4,17 +4,14 @@
 #
 #   scripts/sync-upstream.sh [ref]     copy from a branch or full commit SHA (default: main)
 #   scripts/sync-upstream.sh --check   fail if a copied path differs from the commit in UPSTREAM
-#
-# After a sync, run `node scripts/generate-pstack-harness-trees.mjs` and commit everything together.
 set -euo pipefail
 
 URL=https://github.com/cursor/plugins
 PATHS=(
   pstack
+  harness
   cursor-team-kit
   schemas
-  scripts/check-pstack-docs.mjs
-  scripts/generate-pstack-harness-trees.mjs
   scripts/validate-plugins.mjs
 )
 
