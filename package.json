@@ -1,16 +1,22 @@
 {
-  "name": "pstack-ja",
-  "version": "0.1.1",
+  "name": "kai-plugins",
   "private": true,
-  "description": "pstack の文章系スキルの日本語版。AI っぽさを取り除く unslop-ja、平易な日本語で言い直す bro-ja、日本語の技術文書の基準 technical-writing-ja。",
+  "description": "pstack と、その文章系スキルの日本語版 pstack-ja を Pi で使うためのパッケージ。",
   "license": "MIT",
   "repository": "https://github.com/Kai-Itakura/plugins",
   "keywords": [
     "pi-package"
   ],
   "pi": {
+    "extensions": [
+      "./pstack-pi/index.ts"
+    ],
     "skills": [
-      "./pstack-ja/skills"
+      "./pstack-ja/skills",
+      "./pstack/skills",
+      "./cursor-team-kit/skills/deslop",
+      "./cursor-team-kit/skills/control-cli",
+      "./cursor-team-kit/skills/control-ui"
     ]
   }
 }
