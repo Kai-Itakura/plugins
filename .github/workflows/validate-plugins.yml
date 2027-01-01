@@ -2,15 +2,9 @@ name: Validate plugins
 
 on:
   pull_request:
-    paths:
-      - ".cursor-plugin/marketplace.json"
-      - ".claude-plugin/marketplace.json"
-      - "**/plugin.json"
-      - "schemas/**"
-      - "pstack/**"
-      - "harness/**"
-      - "scripts/**"
-      - ".github/workflows/validate-plugins.yml"
+
+permissions:
+  contents: read
 
 jobs:
   validate:
@@ -22,14 +16,20 @@ jobs:
         with:
           node-version: 22
 
+      - name: Check that upstream copies are unedited
+        run: scripts/sync-upstream.sh --check
+
       - name: Install dependencies
-        run: npm install --no-save ajv ajv-formats fast-check@4.5.3
+        run: npm install --no-save --no-package-lock ajv ajv-formats fast-check@4.5.3
 
       - name: Validate plugin definitions
         run: node scripts/validate-plugins.mjs
 
       - name: Check generated pstack harness trees
         run: node scripts/generate-pstack-harness-trees.mjs --check
+
+      - name: Check pstack docs
+        run: node scripts/check-pstack-docs.mjs
 
       - name: Test pstack skill scripts
         run: node --disable-warning=ExperimentalWarning --test pstack/skills/*/scripts/test/*.test.ts

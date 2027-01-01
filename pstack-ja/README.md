@@ -28,11 +28,10 @@ pi install git:github.com/Kai-Itakura/plugins
 リポジトリ直下の `package.json` の `pi.skills` で `./pstack-ja/skills` を指定している。
 Pi では `/skill:unslop-ja` のように呼ぶ。
 
-pstack 本体は本家から入れる。プラグイン名が別なので、両方入れても衝突しない。
+pstack 本体も同じマーケットプレイスから入れられる。プラグイン名が別なので、両方入れても衝突しない。
 
 ```sh
-claude plugin marketplace add cursor/plugins
-claude plugin install pstack@cursor-plugins
+claude plugin install pstack@kai-plugins
 ```
 
 ## pstack 本体との関係
