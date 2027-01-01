@@ -1,0 +1,124 @@
+name: Sync upstream
+
+# Opens a pull request when cursor/plugins changes a path that this fork copies. A person reviews and merges it.
+
+on:
+  schedule:
+    - cron: "17 0 * * 1" # Monday 09:17 JST
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sync-upstream
+
+jobs:
+  # Runs scripts that came from upstream, so this job gets a read-only token.
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Copy from upstream
+        run: |
+          mkdir "$RUNNER_TEMP/sync"
+          cp UPSTREAM "$RUNNER_TEMP/sync/old"
+          scripts/sync-upstream.sh
+          cp UPSTREAM "$RUNNER_TEMP/sync/new"
+
+      - name: Look for changes
+        id: diff
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save the patch
+        if: steps.diff.outputs.changed
+        run: |
+          git add -A
+          git diff --cached --binary > "$RUNNER_TEMP/sync/patch"
+
+      # A failed check still opens the pull request, which then shows what needs fixing.
+      - name: Validate plugin definitions
+        if: steps.diff.outputs.changed
+        run: |
+          npm install --no-save --no-package-lock ajv ajv-formats
+          if node scripts/validate-plugins.mjs; then
+            echo "✅ プラグイン定義の検証に通った。" > "$RUNNER_TEMP/sync/result"
+          else
+            echo "❌ プラグイン定義の検証に失敗した。詳細は実行ログにある。" > "$RUNNER_TEMP/sync/result"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: steps.diff.outputs.changed
+        with:
+          name: sync
+          path: ${{ runner.temp }}/sync
+
+  # Applies the patch and never runs code from it.
+  open-pr:
+    needs: prepare
+    if: needs.prepare.outputs.changed
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: sync/upstream
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: sync
+          path: ${{ runner.temp }}/sync
+
+      - name: Push the branch and open the pull request
+        run: |
+          dir="$RUNNER_TEMP/sync"
+          old=$(cat "$dir/old")
+          new=$(cat "$dir/new")
+          for sha in "$old" "$new"; do
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Not a commit SHA"; exit 1; }
+          done
+          title="chore: sync upstream ${new:0:7}"
+
+          git switch -c "$BRANCH"
+          git apply --index "$dir/patch"
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "$title"
+          git push --force origin "$BRANCH"
+
+          {
+            echo "本家 cursor/plugins の変更を取り込む。"
+            echo
+            echo "- 本家の差分: https://github.com/cursor/plugins/compare/$old...$new"
+            echo "- 実行ログ: $RUN_URL"
+            echo
+            echo "## 検証"
+            echo
+            cat "$dir/result"
+            echo
+            echo "スキルはエージェントへの指示なので、差分を読んでからマージする。"
+          } > "$RUNNER_TEMP/body.md"
+
+          number=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --head "$BRANCH" --base main --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi
