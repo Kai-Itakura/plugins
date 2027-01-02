@@ -1,6 +1,6 @@
 # pstack in Pi
 
-pstack skills use Cursor names. In Pi, read this file once per session, then map each Cursor name in a skill with the tables below. `<pstack>` means the `pstack` folder next to the folder that holds this file. If a Cursor field has no row, drop it and say so. Never pass a field or value the tool schema rejects.
+pstack skills use Cursor names. In Pi, map each Cursor name in a skill with the tables below. `<pstack>` means the `pstack` folder next to the folder that holds this file. If a Cursor field has no row, drop it and say so. Never pass a field or value the tool schema rejects.
 
 ## Tools
 
