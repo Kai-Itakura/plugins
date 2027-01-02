@@ -24,8 +24,7 @@ Pi では次のコマンドで入れる。Pi が内部で `npm install` を実�
 pi install git:github.com/Kai-Itakura/plugins
 ```
 
-リポジトリ全体を取ってくるが、読み込むのは pstack-ja の3つのスキルだけ。
-リポジトリ直下の `package.json` の `pi.skills` で `./pstack-ja/skills` を指定している。
+pstack 本体も一緒に入る。サブエージェントを使うスキルには別の拡張が要るので、[直下の README](../README.md#入れ方) を見る。
 Pi では `/skill:unslop-ja` のように呼ぶ。
 
 pstack 本体も同じマーケットプレイスから入れられる。プラグイン名が別なので、両方入れても衝突しない。
